@@ -268,12 +268,12 @@ async def test_admin_preview_does_not_save_and_errors(service):
     assert (await routes[2][1]())[1] == 415
 
 
-def test_page_entries_are_synchronized():
+def test_only_one_settings_page_for_both_dashboard_versions():
     root = Path(__file__).resolve().parents[1]
-    for filename in ("index.html", "app.js", "style.css", "cropper.js"):
-        assert (root / "pages/settings" / filename).read_bytes() == (
-            root / "views/settings" / filename
-        ).read_bytes()
+    assert not (root / "views").exists()
+    assert list(root.glob("pages/*/index.html")) == [root / "pages/settings/index.html"]
+    for filename in ("app.js", "style.css", "cropper.js"):
+        assert (root / "pages/settings" / filename).is_file()
 
 
 async def test_crop_payment_screenshot_keeps_code_and_source(service, code):

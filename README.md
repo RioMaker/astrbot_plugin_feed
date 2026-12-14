@@ -10,8 +10,8 @@
 
 ## 配置和使用
 
-1. 登录 AstrBot 管理面板，打开插件 **「赞助」**。
-2. 打开 `settings` 可视化视图（部分版本称为 Pages）。
+1. 登录 AstrBot 管理面板。
+2. 在侧栏选择 **赞助**，进入设置和预览页面。
 3. 修改顶部标题和气泡文字，上传收款二维码；上传后可裁切，也可直接使用整张图片。
 4. 按需分别上传角色模板和整张底图，调整裁切范围；**恢复默认角色** 和 **恢复默认底图** 分别还原对应图片。
 5. 查看右侧合成预览，点击 **保存设置**。在聊天中发送 `/投喂` 即可得到成图。
@@ -60,14 +60,13 @@
 
 ```bash
 python -m pip install -r requirements-dev.txt
-python tools/sync_pages.py
 ruff format .
 ruff check .
 python -m pytest -q
 python tools/preview.py
 ```
 
-本地预览地址为 `http://127.0.0.1:8769`，仅监听本机回环接口，使用独立 `.preview/data/` 配置。这个开发预览使用模拟 Bridge，不等同于真实 AstrBot 集成。`pages/settings/` 是页面源文件；修改后运行同步脚本，将其复制到新版入口 `views/settings/`。
+本地预览地址为 `http://127.0.0.1:8769`，仅监听本机回环接口，使用独立 `.preview/data/` 配置。这个开发预览使用模拟 Bridge，不等同于真实 AstrBot 集成。`pages/settings/` 是唯一的独立页面，兼容 AstrBot Pages 和 Views。
 
 测试涵盖二维码嵌入和裁切后解码、缩小后解码、图层遮挡、透明角色裁切与恢复、底图替换和独立恢复、标题配置与旧配置兼容、裁切边界、长文案、原生文件配置及图片缓存更新、草稿与保存、配置冲突、并发上传、命令发送与管理身份检查。真实 QQ / OneBot 发送与实际付款二维码，需要在安装环境中验证。
 
